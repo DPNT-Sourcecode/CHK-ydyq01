@@ -9,8 +9,12 @@ import java.util.Objects;
 public class CheckoutSolution {
 
     public Integer checkout(String skus) {
-        if (skus == null || skus.isBlank()) { // should empty basket be illegal?
+        if (skus == null) { // should empty basket be illegal?
             return -1;
+        }
+
+        if (skus.isBlank()) {
+            return 0;
         }
 
         Supermarket supermarket = new SupermarketBuilder()
@@ -45,4 +49,5 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 

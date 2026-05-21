@@ -57,4 +57,11 @@ public class CheckoutSolutionTest {
     public void shouldCompleteCheckoutWhenBasketContains3unitsOfProductB() {
         assertThat(solution.checkout("2B"), equalTo(45));
     }
+
+    @Test
+    @DisplayName("Should invalidate checkout when basket contains an invalid SKU")
+    public void shouldInvalidateCheckoutWhenBasketContainsAnInvalidSKU() {
+        assertThat(solution.checkout("ABCa"), equalTo(-1));
+    }
 }
+
