@@ -45,17 +45,15 @@ public class CheckoutSolution {
 
         // Get basket price by adding prices of each product in basket
         int basketPrice = 0;
-        for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
-            char sku =  productCount.getKey();
-            int count = productCount.getValue();
-
+        basket.forEach((sku, count) -> {
             Product product = this.supermarket.getProduct(sku);
             if (Objects.isNull(product))
                 return -1;
 
             basketPrice += product.getBasketPrice(count);
-        }
+        });
 
         return basketPrice;
     }
 }
+
