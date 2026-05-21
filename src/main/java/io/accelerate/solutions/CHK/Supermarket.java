@@ -14,5 +14,3 @@ public class Supermarket {
         this.products[product.getSKU()] = product;
     }
 }
-
-
