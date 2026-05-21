@@ -35,5 +35,3 @@ public class Product {
         this.promotion = promotion;
     }
 }
-
-

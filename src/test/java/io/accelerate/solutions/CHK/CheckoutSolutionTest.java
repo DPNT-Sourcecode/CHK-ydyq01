@@ -55,13 +55,12 @@ public class CheckoutSolutionTest {
     @Test
     @DisplayName("Should complete checkout when basket contains 3 units of product A")
     public void shouldCompleteCheckoutWhenBasketContains3unitsOfProductA() {
-        assertThat(solution.checkout("A"), equalTo(130));
+        assertThat(solution.checkout("3A"), equalTo(130));
     }
 
     @Test
     @DisplayName("Should complete checkout when basket contains 3 units of product B")
     public void shouldCompleteCheckoutWhenBasketContains3unitsOfProductB() {
-        assertThat(solution.checkout("B"), equalTo(45));
+        assertThat(solution.checkout("2B"), equalTo(45));
     }
 }
-

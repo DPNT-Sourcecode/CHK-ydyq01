@@ -21,10 +21,12 @@ public class CheckoutSolution {
         }
 
         HashMap<Character, Integer> basket = new HashMap<Character, Integer>();
-        for (String[] sku : skus.split(",")) {
-            if (sku.length == 1) {
-                basket.merge(charsku[0], 1, Integer::sum);
-                continue;
+        for (String sku : skus.split(",")) {
+            if (sku.length() == 1) {
+                basket.merge(sku.charAt(0), 1, Integer::sum);
+            } else {
+                int count = Character.getNumericValue(sku.charAt(0));
+                basket.merge(sku.charAt(1), count, Integer::sum);
             }
         }
 
@@ -41,9 +43,3 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
-
-
-
-
-
-
