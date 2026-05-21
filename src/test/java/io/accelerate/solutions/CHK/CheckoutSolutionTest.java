@@ -87,6 +87,3 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("EEB"), equalTo(80));
     }
 }
-
-
-

@@ -6,9 +6,17 @@ public class Promotion {
 
     private Integer price;
 
+    private Product freeProduct;
+
     public Promotion(Integer requiredItems, Integer price) {
         this.requiredItems = requiredItems;
         this.price = price;
+    }
+
+    public Promotion(Integer requiredItems, Integer price, Product freeProduct) {
+        this.requiredItems = requiredItems;
+        this.price = price;
+        this.freeProduct = freeProduct;
     }
 
     public Integer getRequiredItems() {

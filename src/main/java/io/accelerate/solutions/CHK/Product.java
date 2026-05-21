@@ -70,9 +70,3 @@ public class Product {
         return promotionPrice + extraProductsPrice;
     }
 }
-
-
-
-
-
-
