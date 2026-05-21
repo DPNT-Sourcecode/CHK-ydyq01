@@ -2,6 +2,8 @@ package io.accelerate.solutions.CHK;
 
 import io.accelerate.runner.SolutionNotImplementedException;
 
+import java.util.HashMap;
+
 public class CheckoutSolution {
 
     private Supermarket supermarket;
@@ -17,10 +19,13 @@ public class CheckoutSolution {
             return -1;
         }
 
-        Integer basketPrice = 0;
-        skus.fo
+        HashMap<Character, Integer> basket = new HashMap();
+        for (char sku : skus.toCharArray()) {
+             basketPrice =    
+        }
 
         return basketPrice;
     }
 }
+
 
