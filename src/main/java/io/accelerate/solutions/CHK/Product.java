@@ -1,8 +1,6 @@
 package io.accelerate.solutions.CHK;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class Product {
 
@@ -48,10 +46,16 @@ public class Product {
             return count * this.price;
         }
 
-        Promotion promotion = promotions
+        Optional<Promotion> optionalPromotion = promotions
                 .stream()
                 .filter(p -> count >= p.getRequiredItems())
-                .sorted(
+                .min(Comparator.comparingInt(Promotion::getRequiredItems));
+
+        if (optionalPromotion.isEmpty()) {
+            return count * this.price;
+        }
+
+        Promotion promotion = optionalPromotion.get();
 
         int applyDiscount = count / promotion.getRequiredItems();
         int extra = count % promotion.getRequiredItems();
@@ -62,6 +66,7 @@ public class Product {
         return promotionPrice + extraProductsPrice;
     }
 }
+
 
 
 
