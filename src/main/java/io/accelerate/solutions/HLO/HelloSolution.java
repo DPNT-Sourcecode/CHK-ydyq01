@@ -4,7 +4,12 @@ import io.accelerate.runner.SolutionNotImplementedException;
 
 public class HelloSolution {
     public String hello(String friendName) {
-        if (friendName.isBlank())
+        if (friendName.isBlank()) {
+            return "Hello World!";
+        }
+
+        return 
     }
 }
+
 
