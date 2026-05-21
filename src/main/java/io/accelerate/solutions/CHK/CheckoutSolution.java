@@ -37,23 +37,13 @@ public class CheckoutSolution {
             int count = productCount.getValue();
 
             Product product = this.supermarket.getProduct(sku);
-            Promotion promotion = product.getPromotion();
-            if (Objects.isNull(promotion)) {
-                basketPrice += count * product.getPrice();
-            } else {
-                int applyDiscount = count / promotion.getRequiredItems();
-                int extra = count % promotion.getRequiredItems();
-
-                int promotionPrice = applyDiscount * promotion.getPrice();
-                int extraProductsPrice = extra * product.getPrice();
-
-                basketPrice += promotionPrice + extraProductsPrice;
-            }
+            basketPrice += product.getBasketPrice(count);
         }
 
         return basketPrice;
     }
 }
+
 
 
 
