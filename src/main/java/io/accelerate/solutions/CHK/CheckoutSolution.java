@@ -3,6 +3,7 @@ package io.accelerate.solutions.CHK;
 import io.accelerate.runner.SolutionNotImplementedException;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class CheckoutSolution {
 
@@ -24,13 +25,17 @@ public class CheckoutSolution {
             basket.merge(sku, 1, Integer::sum);
         }
 
-        for (char product : basket.entrySet()) {
-
+        int basketPrice = 0;
+        for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
+            Product product = this.supermarket.getProduct(productCount.getKey());
+            Integer count = productCount.getValue();
+            basketPrice = count * product.getPrice();
         }
 
         return basketPrice;
     }
 }
+
 
 
 
