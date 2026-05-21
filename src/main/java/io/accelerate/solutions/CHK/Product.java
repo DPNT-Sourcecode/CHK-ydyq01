@@ -51,7 +51,7 @@ public class Product {
                 .filter(p -> count >= p.getRequiredItems())
                 .max(Comparator.comparingInt(Promotion::getRequiredItems));
 
-        // this func is recursive, this is one of the recursive stop condition
+        // when this amount of products doesn't fit in any promotion, we just calculate the price without promotions
         if (optionalPromotion.isEmpty()) {
             return count * this.price;
         }
@@ -64,11 +64,6 @@ public class Product {
         // calculate the price for products that fits the promotion
         int promotionPrice = applyDiscount * promotion.getPrice();
 
-        int discountFreeProductsPrices = 0;
-        if (!Objects.isNull(promotion.getFreeProduct())) {
-            discountFreeProductsPrices = applyDiscount * promotion.getFreeProduct().getPrice();
-        }
-
         int extraProductsPrice = 0;
         // check if there is any products left over after applying the discount
         if (extra > 0) {
@@ -76,8 +71,37 @@ public class Product {
             extraProductsPrice = this.getBasketPrice(extra);
         }
 
-        return promotionPrice + extraProductsPrice - discountFreeProductsPrices;
+        return promotionPrice + extraProductsPrice;
+    }
+
+    public Map<Character, Integer> getFreeProductsReward(int count) {
+        if (count <= 0) {
+            return new HashMap<>();
+        }
+
+        if (promotions == null || promotions.isEmpty()) {
+            return new HashMap<>();
+        }
+
+        Optional<Promotion> optionalPromotion = promotions
+                .stream()
+                .filter(p -> count >= p.getRequiredItems() && !Objects.isNull(p.getFreeProduct()))
+                .max(Comparator.comparingInt(Promotion::getRequiredItems));
+
+        // when this amount of products doesn't fit in any promotion that
+        // gives the client a free product, we just return an empty hashmap
+        if (optionalPromotion.isEmpty()) {
+            return new HashMap<>();
+        }
+
+        Promotion promotion = optionalPromotion.get();
+
+        int applyDiscount = count / promotion.getRequiredItems();
+        int extra = count % promotion.getRequiredItems();
+
+        
     }
 }
+
 
 
