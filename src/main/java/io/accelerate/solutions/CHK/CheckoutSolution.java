@@ -4,6 +4,7 @@ import io.accelerate.runner.SolutionNotImplementedException;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 public class CheckoutSolution {
 
@@ -36,10 +37,17 @@ public class CheckoutSolution {
             int count = productCount.getValue();
 
             Product product = this.supermarket.getProduct(sku);
+            Promotion promotion = product.getPromotion();
+            if (Objects.isNull(promotion)) {
+                basketPrice = count * product.getPrice();
+            } else {
+                
+            }
 
-            basketPrice = count * product.getPrice();
+
         }
 
         return basketPrice;
     }
 }
+
