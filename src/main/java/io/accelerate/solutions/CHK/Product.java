@@ -2,18 +2,18 @@ package io.accelerate.solutions.CHK;
 
 public class Product {
 
-    private Character SKU;
+    private char SKU;
 
     private Integer price;
 
     private Promotion promotion;
 
-    public Product(Character SKU, Integer price) {
+    public Product(char SKU, Integer price) {
         this.SKU = SKU;
         this.price = price;
     }
 
-    public Character getSKU() {
+    public char getSKU() {
         return SKU;
     }
 
@@ -29,3 +29,4 @@ public class Product {
         this.promotion = promotion;
     }
 }
+
