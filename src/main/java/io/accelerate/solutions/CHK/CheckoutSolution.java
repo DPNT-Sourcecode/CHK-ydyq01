@@ -8,6 +8,17 @@ import java.util.Objects;
 
 public class CheckoutSolution {
 
+    private Supermarket supermarket;
+
+    public CheckoutSolution() {
+        this.supermarket = new SupermarketBuilder()
+                .addProduct(new Product('A', 50, new Promotion(3, 130)))
+                .addProduct(new Product('B', 30, new Promotion(2, 45)))
+                .addProduct(new Product('C', 20))
+                .addProduct(new Product('D', 15))
+                .build();
+    }
+
     public Integer checkout(String skus) {
         if (skus == null) { // should empty basket be illegal?
             return -1;
@@ -17,14 +28,7 @@ public class CheckoutSolution {
             return 0;
         }
 
-        Supermarket supermarket = new SupermarketBuilder()
-                .addProduct(new Product('A', 50, new Promotion(3, 130)))
-                .addProduct(new Product('B', 30, new Promotion(2, 45)))
-                .addProduct(new Product('C', 20))
-                .addProduct(new Product('D', 15))
-                .build();
-
-        HashMap<Character, Integer> basket = new HashMap<Character, Integer>();
+        HashMap<Character, Integer> basket = new HashMap<>();
         for (char sku : skus.toCharArray()) {
             basket.merge(sku, 1, Integer::sum);
         }
@@ -34,7 +38,7 @@ public class CheckoutSolution {
             char sku =  productCount.getKey();
             int count = productCount.getValue();
 
-            Product product = supermarket.getProduct(sku);
+            Product product = this.supermarket.getProduct(sku);
             if (Objects.isNull(product))
                 return -1;
 
@@ -44,6 +48,7 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
 
