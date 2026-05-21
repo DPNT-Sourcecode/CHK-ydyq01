@@ -41,7 +41,8 @@ public class CheckoutSolution {
             if (Objects.isNull(promotion)) {
                 basketPrice = count * product.getPrice();
             } else {
-                
+                int applyDiscount = count / promotion.getRequiredItems();
+                int 
             }
 
 
@@ -50,4 +51,5 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
