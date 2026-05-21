@@ -1,10 +1,7 @@
 package io.accelerate.solutions.CHK;
 
-import io.accelerate.runner.SolutionNotImplementedException;
-
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 public class CheckoutSolution {
 
@@ -35,6 +32,7 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
 

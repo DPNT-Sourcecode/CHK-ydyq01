@@ -6,8 +6,8 @@ public class Supermarket {
 
     private HashMap<Character, Product> products;
 
-    public Supermarket() {
-        this.products = new HashMap<>();
+    public Supermarket(HashMap<Character, Product> products) {
+        this.products = products;
     }
 
     public void addProduct(Product product) {
@@ -18,4 +18,5 @@ public class Supermarket {
         return this.products.get(SKU);
     }
 }
+
 
