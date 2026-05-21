@@ -34,4 +34,7 @@ public class Product {
     public void setPromotion(Promotion promotion) {
         this.promotion = promotion;
     }
+
+    public int Get
 }
+
