@@ -35,11 +35,15 @@ public class CheckoutSolution {
             return 0;
         }
 
+        // Get total amount of each product
         HashMap<Character, Integer> basket = new HashMap<>();
         for (char sku : skus.toCharArray()) {
             basket.merge(sku, 1, Integer::sum);
         }
 
+        //
+
+        // Get basket price by adding prices of each product in basket
         int basketPrice = 0;
         for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
             char sku =  productCount.getKey();
@@ -55,4 +59,5 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
