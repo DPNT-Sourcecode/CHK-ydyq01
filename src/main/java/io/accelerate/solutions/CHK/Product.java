@@ -48,7 +48,10 @@ public class Product {
             return count * this.price;
         }
 
-        Promotion promotion = promotions.getFirst();
+        Promotion promotion = promotions
+                .stream()
+                .filter(p -> count >= p.getRequiredItems())
+                .sorted(
 
         int applyDiscount = count / promotion.getRequiredItems();
         int extra = count % promotion.getRequiredItems();
@@ -59,5 +62,6 @@ public class Product {
         return promotionPrice + extraProductsPrice;
     }
 }
+
 
 
