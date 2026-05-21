@@ -68,5 +68,12 @@ public class CheckoutSolutionTest {
     public void shouldInvalidateCheckoutWhenBasketContainsAnInvalidSKU() {
         assertThat(solution.checkout("ABCa"), equalTo(-1));
     }
+
+    @Test
+    @DisplayName("Should complete checkout when basket contains 3 units of product E, but client must charged for only 2")
+    public void shouldCompleteCheckoutWhenBasketContains2unitsOfProductEButClientMustBeChargedForOnly2() {
+        assertThat(solution.checkout("EEE"), equalTo(80));
+    }
 }
+
 

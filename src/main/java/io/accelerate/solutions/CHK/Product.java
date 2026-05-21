@@ -49,7 +49,7 @@ public class Product {
         Optional<Promotion> optionalPromotion = promotions
                 .stream()
                 .filter(p -> count >= p.getRequiredItems())
-                .min(Comparator.comparingInt(Promotion::getRequiredItems));
+                .max(Comparator.comparingInt(Promotion::getRequiredItems));
 
         if (optionalPromotion.isEmpty()) {
             return count * this.price;
@@ -66,6 +66,7 @@ public class Product {
         return promotionPrice + extraProductsPrice;
     }
 }
+
 
 
 
