@@ -16,7 +16,18 @@ public class SumSolutionTest {
     }
 
     @Test
-    public void compute_sum() {
+    public void shouldComputeSimpleSum() {
         assertThat(sum.compute(1, 1), equalTo(2));
     }
+
+    @Test
+    public void shouldComputeComplexSum() {
+        assertThat(sum.compute(52, 16), equalTo(68));
+    }
+
+    @Test
+    public void shouldComputeSumWhenBothTermsAreZero() {
+        assertThat(sum.compute(0, 0), equalTo(0));
+    }
 }
+
