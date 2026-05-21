@@ -53,12 +53,14 @@ public class CheckoutSolution {
             actualFreeProducts.forEach((actualSku, actualCount) -> freeProducts.merge(actualSku, actualCount, Integer::sum));
         }
 
-        freeProducts.forEach((sku, count) -> basket.merge(sku, count, Integer.));
+        for (Map.Entry<Character, Integer> productCount : freeProducts.entrySet()) {
+            char sku = pro
+        }
 
         // Get basket price by adding prices of each product in basket
         int basketPrice = 0;
         for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
-            char sku =  productCount.getKey();
+            char sku = productCount.getKey();
             int count = productCount.getValue();
 
             Product product = this.supermarket.getProduct(sku);
@@ -71,5 +73,6 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
