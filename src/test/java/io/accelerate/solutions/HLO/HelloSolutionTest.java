@@ -16,8 +16,8 @@ public class HelloSolutionTest {
     }
 
     @Test
-    public void shouldSayGenericHelloWhenNameIsFilled() {
-        assertThat(hello.hello("Lucas"), equalTo("Hello, World!"));
+    public void shouldSayHelloFriendsNameWhenNameIsFilled() {
+        assertThat(hello.hello("Lucas"), equalTo("Hello, Lucas!"));
     }
 
     @Test
@@ -30,3 +30,4 @@ public class HelloSolutionTest {
         assertThat(hello.hello("  "), equalTo("Hello, World!"));
     }
 }
+
