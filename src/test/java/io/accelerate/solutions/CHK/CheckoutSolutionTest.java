@@ -17,9 +17,28 @@ public class CheckoutSolutionTest {
     }
 
     @Test
-    @DisplayName(""")
-    public void checkoutWhenOnlyOneAProductIsInTheBasket() {
-        assertThat(solution.checkout("A"), equalTo(""));
+    @DisplayName("Should complete checkout when basket contains only product A")
+    public void shouldCompleteCheckoutWhenBasketContainsOnlyProductA() {
+        assertThat(solution.checkout("A"), equalTo(50));
+    }
+
+    @Test
+    @DisplayName("Should complete checkout when basket contains only product B")
+    public void shouldCompleteCheckoutWhenBasketContainsOnlyProductB() {
+        assertThat(solution.checkout("B"), equalTo(30));
+    }
+
+    @Test
+    @DisplayName("Should complete checkout when basket contains only product C")
+    public void shouldCompleteCheckoutWhenBasketContainsOnlyProductC() {
+        assertThat(solution.checkout("C"), equalTo(20));
+    }
+
+    @Test
+    @DisplayName("Should complete checkout when basket contains only product C")
+    public void shouldCompleteCheckoutWhenBasketContainsOnlyProductD() {
+        assertThat(solution.checkout("D"), equalTo(15));
     }
 }
+
 
