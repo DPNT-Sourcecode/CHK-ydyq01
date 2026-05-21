@@ -8,8 +8,9 @@ public class HelloSolution {
             return "Hello World!";
         }
 
-        return 
+        return String.format("Hello World, %s!", friendName);
     }
 }
+
 
 
