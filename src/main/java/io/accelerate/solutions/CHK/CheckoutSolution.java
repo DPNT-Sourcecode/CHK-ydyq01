@@ -2,6 +2,7 @@ package io.accelerate.solutions.CHK;
 
 import io.accelerate.builders.SupermarketBuilder;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -11,11 +12,18 @@ public class CheckoutSolution {
     private Supermarket supermarket;
 
     public CheckoutSolution() {
+
+
+        Product A = new Product('A', 50, new ArrayList<>(new Promotion(3, 130)));
+        Product B = new Product('B', 30, new Promotion(2, 45));
+        Product C = new Product('C', 20);
+        Product D = new Product('D', 15);
+
         this.supermarket = new SupermarketBuilder()
-                .addProduct(new Product('A', 50, new Promotion(3, 130)))
-                .addProduct(new Product('B', 30, new Promotion(2, 45)))
-                .addProduct(new Product('C', 20))
-                .addProduct(new Product('D', 15))
+                .addProduct(A)
+                .addProduct(B)
+                .addProduct(C)
+                .addProduct(D)
                 .build();
     }
 
@@ -48,3 +56,4 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+

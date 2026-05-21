@@ -10,12 +10,11 @@ public class Product {
 
     private int price;
 
-    private List<Promotion> promotions;
+    private List<Promotion> promotions = new ArrayList<>();
 
     public Product(char SKU, int price) {
         this.SKU = SKU;
         this.price = price;
-        this.promotions = new ArrayList<>();
     }
 
     public Product(char SKU, int price, List<Promotion> promotions) {
@@ -45,9 +44,11 @@ public class Product {
             return 0;
         }
 
-        if (Objects.isNull(promotion)) {
+        if (promotions == null || promotions.isEmpty()) {
             return count * this.price;
         }
+
+        Promotion promotion = promotions.getFirst();
 
         int applyDiscount = count / promotion.getRequiredItems();
         int extra = count % promotion.getRequiredItems();
@@ -58,4 +59,5 @@ public class Product {
         return promotionPrice + extraProductsPrice;
     }
 }
+
 
