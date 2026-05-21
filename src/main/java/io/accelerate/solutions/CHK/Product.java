@@ -61,11 +61,16 @@ public class Product {
         int extra = count % promotion.getRequiredItems();
 
         int promotionPrice = applyDiscount * promotion.getPrice();
-        int extraProductsPrice = extra * this.price;
+        int extraProductsPrice = 0;
+        if (extra > 0) {
+            // search for promotions to apply to extra products recursively
+            extraProductsPrice = this.getBasketPrice(extra);
+        }
 
         return promotionPrice + extraProductsPrice;
     }
 }
+
 
 
 
