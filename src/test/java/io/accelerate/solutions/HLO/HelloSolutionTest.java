@@ -16,18 +16,19 @@ public class HelloSolutionTest {
     }
 
     @Test
-    public void shouldSayHelloWithFriendNameWhenNameIsFilled() {
-        assertThat(hello.hello("Lucas"), equalTo("Hello World, Lucas!"));
+    public void shouldSayGenericHelloWhenNameIsFilled() {
+        assertThat(hello.hello("Lucas"), equalTo("Hello, World!"));
     }
 
     @Test
     public void shouldSayGenericHelloWhenNameIsNotFilled() {
-        assertThat(hello.hello(""), equalTo("Hello World!"));
+        assertThat(hello.hello(""), equalTo("Hello, World!"));
     }
 
     @Test
     public void shouldSayGenericHelloWhenNameIsFilledUsingEmptySpaces() {
-        assertThat(hello.hello("  "), equalTo("Hello World!"));
+        assertThat(hello.hello("  "), equalTo("Hello, World!"));
     }
 }
+
 
