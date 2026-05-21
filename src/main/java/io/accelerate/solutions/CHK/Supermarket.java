@@ -10,11 +10,8 @@ public class Supermarket {
         this.products = products;
     }
 
-    public void addProduct(Product product) {
-        this.products.put(product.getSKU(), product);
-    }
-
     public Product getProduct(char SKU) {
         return this.products.get(SKU);
     }
 }
+
