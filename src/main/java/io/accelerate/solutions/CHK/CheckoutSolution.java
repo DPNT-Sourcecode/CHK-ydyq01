@@ -10,10 +10,18 @@ public class CheckoutSolution {
 
     private Supermarket supermarket;
 
-    public CheckoutSolution() {}
+    public CheckoutSolution() {
+        Product A = new Product('A', 50, new Promotion(3, 130));
+        Product B = new Product('B', 30, new Promotion(2, 45));
+        Product C = new Product('C', 20);
+        Product D = new Product('D', 15);
 
-    public CheckoutSolution(Supermarket supermarket) {
-        this.supermarket = supermarket;
+        this.supermarket = new Supermarket();
+
+        supermarket.addProduct(A);
+        supermarket.addProduct(B);
+        supermarket.addProduct(C);
+        supermarket.addProduct(D);
     }
 
     public Integer checkout(String skus) {
@@ -43,6 +51,7 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
 

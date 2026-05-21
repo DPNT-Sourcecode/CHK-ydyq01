@@ -13,19 +13,7 @@ public class CheckoutSolutionTest {
 
     @BeforeEach
     public void setUp() {
-        Product A = new Product('A', 50, new Promotion(3, 130));
-        Product B = new Product('B', 30, new Promotion(2, 45));
-        Product C = new Product('C', 20);
-        Product D = new Product('D', 15);
-
-        Supermarket supermarket = new Supermarket();
-
-        supermarket.addProduct(A);
-        supermarket.addProduct(B);
-        supermarket.addProduct(C);
-        supermarket.addProduct(D);
-
-        solution = new CheckoutSolution(supermarket);
+        solution = new CheckoutSolution();
     }
 
     @Test
@@ -64,3 +52,4 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("2B"), equalTo(45));
     }
 }
+

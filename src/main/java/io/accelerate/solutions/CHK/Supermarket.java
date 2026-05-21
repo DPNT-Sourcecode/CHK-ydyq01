@@ -4,7 +4,7 @@ import java.util.HashMap;
 
 public class Supermarket {
 
-    private final HashMap<Character, Product> products;
+    private HashMap<Character, Product> products;
 
     public Supermarket() {
         this.products = new HashMap<>();
@@ -18,3 +18,4 @@ public class Supermarket {
         return this.products.get(SKU);
     }
 }
+
