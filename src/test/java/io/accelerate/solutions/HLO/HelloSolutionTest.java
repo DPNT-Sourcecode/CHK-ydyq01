@@ -35,5 +35,3 @@ public class HelloSolutionTest {
         assertThat(hello.hello("  "), equalTo("Hello, World!"));
     }
 }
-
-
