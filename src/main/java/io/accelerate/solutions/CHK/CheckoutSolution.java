@@ -42,18 +42,34 @@ public class CheckoutSolution {
         }
 
         // Remove free products rewards from promotions
+        HashMap<Character, Integer> freeProducts = new HashMap<>();
+        for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
+            char sku =  productCount.getKey();
+            int count = productCount.getValue();
+
+            Product product = this.supermarket.getProduct(sku);
+            HashMap<Character, Integer> actualFreeProducts = product.getFreeProductsReward(count);
+
+            actualFreeProducts.forEach((actualSku, actualCount) -> freeProducts.merge(actualSku, actualCount, Integer::sum));
+        }
+
+        freeProducts.forEach((sku, count) -> basket.merge(sku, count, Integer.));
 
         // Get basket price by adding prices of each product in basket
         int basketPrice = 0;
-        basket.forEach((sku, count) -> {
+        for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
+            char sku =  productCount.getKey();
+            int count = productCount.getValue();
+
             Product product = this.supermarket.getProduct(sku);
             if (Objects.isNull(product))
                 return -1;
 
             basketPrice += product.getBasketPrice(count);
-        });
+        }
 
         return basketPrice;
     }
 }
+
 
