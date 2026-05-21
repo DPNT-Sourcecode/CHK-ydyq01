@@ -21,20 +21,27 @@ public class CheckoutSolution {
         }
 
         HashMap<Character, Integer> basket = new HashMap<Character, Integer>();
-        for (char sku : skus.toCharArray()) {
-            basket.merge(sku, 1, Integer::sum);
+        for (String[] sku : skus.split(",")) {
+            if (sku.length == 1) {
+                basket.merge(charsku[0], 1, Integer::sum);
+                continue;
+            }
         }
 
         int basketPrice = 0;
         for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
-            Product product = this.supermarket.getProduct(productCount.getKey());
-            Integer count = productCount.getValue();
+            char sku =  productCount.getKey();
+            int count = productCount.getValue();
+
+            Product product = this.supermarket.getProduct(sku);
+
             basketPrice = count * product.getPrice();
         }
 
         return basketPrice;
     }
 }
+
 
 
 
