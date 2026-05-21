@@ -41,7 +41,7 @@ public class CheckoutSolution {
             basket.merge(sku, 1, Integer::sum);
         }
 
-        //
+        // Remove free products rewards from promotions
 
         // Get basket price by adding prices of each product in basket
         int basketPrice = 0;
@@ -59,5 +59,3 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
-
-

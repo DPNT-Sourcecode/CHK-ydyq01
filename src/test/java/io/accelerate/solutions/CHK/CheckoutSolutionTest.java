@@ -105,4 +105,3 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("EE"), equalTo(80));
     }
 }
-

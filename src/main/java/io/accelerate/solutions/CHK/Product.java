@@ -74,7 +74,7 @@ public class Product {
         return promotionPrice + extraProductsPrice;
     }
 
-    public Map<Character, Integer> getFreeProductsReward(int count) {
+    public HashMap<Character, Integer> getFreeProductsReward(int count) {
         if (count <= 0) {
             return new HashMap<>();
         }
@@ -99,9 +99,14 @@ public class Product {
         int applyDiscount = count / promotion.getRequiredItems();
         int extra = count % promotion.getRequiredItems();
 
-        
+        HashMap<Character, Integer> freeProducts = new HashMap<>();
+        freeProducts.put(promotion.getFreeProduct().getSKU(), applyDiscount); // promotion.getFreeProduct() is always true, already verified on filter
+
+        if (extra > 0) {
+            HashMap<Character, Integer> extraFreeProducts = getFreeProductsReward(extra);
+            extraFreeProducts.forEach((sku, extraCount) -> freeProducts.merge(sku, extraCount, Integer::sum));
+        }
+
+        return freeProducts;
     }
 }
-
-
-
