@@ -17,6 +17,12 @@ public class CheckoutSolutionTest {
     }
 
     @Test
+    @DisplayName("Should invalidate checkout when basket is empty")
+    public void shouldInvalidateCheckoutWhenBasketIsEmpty() {
+        assertThat(solution.checkout(""), equalTo(-1));
+    }
+
+    @Test
     @DisplayName("Should complete checkout when basket contains only product A")
     public void shouldCompleteCheckoutWhenBasketContainsOnlyProductA() {
         assertThat(solution.checkout("A"), equalTo(50));
@@ -52,4 +58,5 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("2B"), equalTo(45));
     }
 }
+
 
