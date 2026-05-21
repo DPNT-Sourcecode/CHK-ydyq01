@@ -21,14 +21,17 @@ public class CheckoutSolution {
 
         HashMap<Character, Integer> basket = new HashMap<Character, Integer>();
         for (char sku : skus.toCharArray()) {
-             basket.merge(sku, 1, Integer::sum);
+            basket.merge(sku, 1, Integer::sum);
         }
 
-        
+        for (char product : basket.entrySet()) {
+
+        }
 
         return basketPrice;
     }
 }
+
 
 
 
