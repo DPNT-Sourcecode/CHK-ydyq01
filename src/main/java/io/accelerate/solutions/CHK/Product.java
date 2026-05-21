@@ -1,5 +1,7 @@
 package io.accelerate.solutions.CHK;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class Product {
@@ -8,17 +10,18 @@ public class Product {
 
     private int price;
 
-    private Promotion promotion;
+    private List<Promotion> promotions;
 
     public Product(char SKU, int price) {
         this.SKU = SKU;
         this.price = price;
+        this.promotions = new ArrayList<>();
     }
 
-    public Product(char SKU, int price, Promotion promotion) {
+    public Product(char SKU, int price, List<Promotion> promotions) {
         this.SKU = SKU;
         this.price = price;
-        this.promotion = promotion;
+        this.promotions = promotions;
     }
 
     public char getSKU() {
@@ -29,12 +32,12 @@ public class Product {
         return price;
     }
 
-    public Promotion getPromotion() {
-        return promotion;
+    public List<Promotion> getPromotions() {
+        return promotions;
     }
 
-    public void setPromotion(Promotion promotion) {
-        this.promotion = promotion;
+    public void setPromotions(List<Promotion> promotions) {
+        this.promotions = promotions;
     }
 
     public int getBasketPrice(int count) {
@@ -55,3 +58,4 @@ public class Product {
         return promotionPrice + extraProductsPrice;
     }
 }
+
