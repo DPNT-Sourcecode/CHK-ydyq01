@@ -1,4 +1,4 @@
-package io.accelerate.utils;
+package io.accelerate.builders;
 
 import io.accelerate.solutions.CHK.Product;
 import io.accelerate.solutions.CHK.Supermarket;

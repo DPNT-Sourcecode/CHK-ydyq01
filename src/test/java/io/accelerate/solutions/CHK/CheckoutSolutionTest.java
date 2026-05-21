@@ -1,6 +1,5 @@
 package io.accelerate.solutions.CHK;
 
-import io.accelerate.solutions.HLO.HelloSolution;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -64,5 +63,6 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("ABCa"), equalTo(-1));
     }
 }
+
 
 

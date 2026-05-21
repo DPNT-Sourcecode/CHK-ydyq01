@@ -1,6 +1,6 @@
 package io.accelerate.solutions.CHK;
 
-import io.accelerate.utils.SupermarketBuilder;
+import io.accelerate.builders.SupermarketBuilder;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -48,6 +48,7 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
 
