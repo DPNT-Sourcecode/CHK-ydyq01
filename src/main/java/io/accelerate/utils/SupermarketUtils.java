@@ -4,7 +4,14 @@ import io.accelerate.solutions.CHK.Product;
 import io.accelerate.solutions.CHK.Promotion;
 import io.accelerate.solutions.CHK.Supermarket;
 
-public class SupermarketUtils {
+import java.util.HashMap;
+
+public class SupermarketBuilder {
+
+    private HashMap<Character, Product> products;
+
+    
+
     public Supermarket createSupermarket() {
         Product A = new Product('A', 50, new Promotion(3, 130));
         Product B = new Product('B', 30, new Promotion(2, 45));
@@ -21,3 +28,4 @@ public class SupermarketUtils {
         return supermarket;
     }
 }
+
