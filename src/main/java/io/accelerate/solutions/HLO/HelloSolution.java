@@ -2,6 +2,10 @@ package io.accelerate.solutions.HLO;
 
 public class HelloSolution {
     public String hello(String friendName) {
-        return "Hello, World!";
+        if (friendName.isBlank())
+            return "Hello, World!";
+
+        return String.format("Hello, %s!", friendName);
     }
 }
+
