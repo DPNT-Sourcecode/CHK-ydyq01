@@ -58,6 +58,18 @@ public class CheckoutSolutionTest {
     }
 
     @Test
+    @DisplayName("Should complete checkout when basket contains 8 units of product A, applying two different promotions for A")
+    public void shouldCompleteCheckoutWhenBasketContains8unitsOfProductA() {
+        assertThat(solution.checkout("AAAAAAAA"), equalTo(330));
+    }
+
+    @Test
+    @DisplayName("Should complete checkout when basket contains 5 units of product A, applying two different promotions for A and resting 1 normal price")
+    public void shouldCompleteCheckoutWhenBasketContains9unitsOfProductA() {
+        assertThat(solution.checkout("AAAAAAAAA"), equalTo(380));
+    }
+
+    @Test
     @DisplayName("Should complete checkout when basket contains 3 units of product B")
     public void shouldCompleteCheckoutWhenBasketContains3unitsOfProductB() {
         assertThat(solution.checkout("BB"), equalTo(45));
@@ -70,10 +82,11 @@ public class CheckoutSolutionTest {
     }
 
     @Test
-    @DisplayName("Should complete checkout when basket contains 3 units of product E, but client must charged for only 2")
+    @DisplayName("Should complete checkout when basket contains 2 units of product E, getting 1 free B")
     public void shouldCompleteCheckoutWhenBasketContains2unitsOfProductEButClientMustBeChargedForOnly2() {
-        assertThat(solution.checkout("EEE"), equalTo(80));
+        assertThat(solution.checkout("EEB"), equalTo(80));
     }
 }
+
 
 
