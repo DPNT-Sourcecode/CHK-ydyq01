@@ -13,6 +13,12 @@ public class Product {
         this.price = price;
     }
 
+    public Product(char SKU, Integer price, Promotion promotion) {
+        this.SKU = SKU;
+        this.price = price;
+        this.promotion = promotion;
+    }
+
     public char getSKU() {
         return SKU;
     }
@@ -29,4 +35,5 @@ public class Product {
         this.promotion = promotion;
     }
 }
+
 
