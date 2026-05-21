@@ -64,15 +64,20 @@ public class Product {
         // calculate the price for products that fits the promotion
         int promotionPrice = applyDiscount * promotion.getPrice();
 
-
+        int discountFreeProductsPrices = 0;
+        if (!Objects.isNull(promotion.getFreeProduct())) {
+            discountFreeProductsPrices = applyDiscount * promotion.getFreeProduct().getPrice();
+        }
 
         int extraProductsPrice = 0;
-        if (extra > 0) { // check if there is any extra products this is the second recursive stop condition
-            // search recursively for others promotions that fit extra products
+        // check if there is any products left over after applying the discount
+        if (extra > 0) {
+            // search recursively for others promotions that fit these products
             extraProductsPrice = this.getBasketPrice(extra);
         }
 
-        return promotionPrice + extraProductsPrice;
+        return promotionPrice + extraProductsPrice - discountFreeProductsPrices;
     }
 }
+
 

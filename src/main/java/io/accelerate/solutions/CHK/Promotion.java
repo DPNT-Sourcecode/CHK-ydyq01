@@ -26,4 +26,9 @@ public class Promotion {
     public Integer getPrice() {
         return price;
     }
+
+    public Product getFreeProduct() {
+        return freeProduct;
+    }
 }
+
