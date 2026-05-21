@@ -4,6 +4,7 @@ import io.accelerate.utils.SupermarketBuilder;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 public class CheckoutSolution {
 
@@ -35,9 +36,13 @@ public class CheckoutSolution {
             int count = productCount.getValue();
 
             Product product = supermarket.getProduct(sku);
+            if (Objects.isNull(product))
+                return -1;
+
             basketPrice += product.getBasketPrice(count);
         }
 
         return basketPrice;
     }
 }
+
