@@ -51,6 +51,7 @@ public class Product {
                 .filter(p -> count >= p.getRequiredItems())
                 .max(Comparator.comparingInt(Promotion::getRequiredItems));
 
+        // this func is recursive, this is one of the recursive stop condition
         if (optionalPromotion.isEmpty()) {
             return count * this.price;
         }
@@ -60,13 +61,18 @@ public class Product {
         int applyDiscount = count / promotion.getRequiredItems();
         int extra = count % promotion.getRequiredItems();
 
+        // calculate the price for products that fits the promotion
         int promotionPrice = applyDiscount * promotion.getPrice();
+
+
+
         int extraProductsPrice = 0;
-        if (extra > 0) {
-            // search for promotions to apply to extra products recursively
+        if (extra > 0) { // check if there is any extra products this is the second recursive stop condition
+            // search recursively for others promotions that fit extra products
             extraProductsPrice = this.getBasketPrice(extra);
         }
 
         return promotionPrice + extraProductsPrice;
     }
 }
+
