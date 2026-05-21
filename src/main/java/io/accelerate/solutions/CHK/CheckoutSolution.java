@@ -48,6 +48,9 @@ public class CheckoutSolution {
             int count = productCount.getValue();
 
             Product product = this.supermarket.getProduct(sku);
+            if (Objects.isNull(product))
+                return -1;
+
             HashMap<Character, Integer> actualFreeProducts = product.getFreeProductsReward(count);
 
             actualFreeProducts.forEach((actualSku, actualCount) -> freeProducts.merge(actualSku, actualCount, Integer::sum));
@@ -82,6 +85,7 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
 
