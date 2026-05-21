@@ -1,2 +1,8 @@
-package io.accelerate.solutions.CHK;public class Supermarket {
+package io.accelerate.solutions.CHK;
+
+public class Supermarket {
+
+    private
+
 }
+
