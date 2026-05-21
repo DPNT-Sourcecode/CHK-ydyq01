@@ -63,6 +63,3 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("ABCa"), equalTo(-1));
     }
 }
-
-
-
