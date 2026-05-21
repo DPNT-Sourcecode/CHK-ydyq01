@@ -1,5 +1,7 @@
 package io.accelerate.solutions.CHK;
 
+import io.accelerate.utils.SupermarketBuilder;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -9,6 +11,13 @@ public class CheckoutSolution {
         if (skus == null || skus.isBlank()) { // should empty basket be illegal?
             return -1;
         }
+
+        Supermarket supermarket = new SupermarketBuilder()
+                .addProduct(new Product('A', 50, new Promotion(3, 130)))
+                .addProduct(new Product('B', 30, new Promotion(2, 45)))
+                .addProduct(new Product('C', 20))
+                .addProduct(new Product('D', 15))
+                .build();
 
         HashMap<Character, Integer> basket = new HashMap<Character, Integer>();
         for (String sku : skus.split(",")) {
@@ -25,17 +34,10 @@ public class CheckoutSolution {
             char sku =  productCount.getKey();
             int count = productCount.getValue();
 
-            Product product = this.supermarket.getProduct(sku);
+            Product product = supermarket.getProduct(sku);
             basketPrice += product.getBasketPrice(count);
         }
 
         return basketPrice;
     }
 }
-
-
-
-
-
-
-

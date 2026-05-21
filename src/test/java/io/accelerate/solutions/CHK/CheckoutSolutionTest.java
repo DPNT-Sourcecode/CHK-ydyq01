@@ -58,5 +58,3 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("2B"), equalTo(45));
     }
 }
-
-
