@@ -54,7 +54,16 @@ public class CheckoutSolution {
         }
 
         for (Map.Entry<Character, Integer> productCount : freeProducts.entrySet()) {
-            char sku = pro
+            char sku = productCount.getKey();
+            int freeProductCount = productCount.getValue();
+            int basketProductCount = basket.getOrDefault(sku, 0);
+
+            int newCount = Math.max(0, basketProductCount - freeProductCount);
+            if (newCount > 0) {
+                basket.put(sku, newCount);
+            } else {
+                basket.remove(sku);
+            }
         }
 
         // Get basket price by adding prices of each product in basket
@@ -73,6 +82,7 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
 
