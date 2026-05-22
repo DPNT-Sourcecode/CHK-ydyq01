@@ -22,4 +22,3 @@ public class Supermarket {
         return this.promotionGroups;
     }
 }
-
