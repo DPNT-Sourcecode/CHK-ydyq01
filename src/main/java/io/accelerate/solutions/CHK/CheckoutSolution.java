@@ -3,6 +3,7 @@ package io.accelerate.solutions.CHK;
 import io.accelerate.builder.SupermarketBuilder;
 import io.accelerate.solutions.CHK.domain.Product;
 import io.accelerate.solutions.CHK.domain.Promotion;
+import io.accelerate.solutions.CHK.domain.PromotionGroup;
 import io.accelerate.solutions.CHK.domain.Supermarket;
 
 import java.util.*;
@@ -38,6 +39,8 @@ public class CheckoutSolution {
         Product X = new Product('X', 90);
         Product Y = new Product('Y', 10);
         Product Z = new Product('Z', 50);
+
+        PromotionGroup promotionGroup = new PromotionGroup(HashSet<>)
 
         this.supermarket = new SupermarketBuilder()
                 .addProduct(A)
@@ -129,5 +132,6 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 

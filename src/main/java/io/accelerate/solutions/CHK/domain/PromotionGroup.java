@@ -1,2 +1,5 @@
-package io.accelerate.solutions.CHK.domain;public class PromotionGroup {
+package io.accelerate.solutions.CHK.domain;
+
+public class PromotionGroup {
 }
+
