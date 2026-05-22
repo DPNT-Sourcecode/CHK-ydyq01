@@ -16,7 +16,7 @@ public class CheckoutSolution {
         Product C = new Product('C', 20);
         Product D = new Product('D', 15);
         Product E = new Product('E', 40, List.of(new Promotion(2, 80, B)));
-        Product F = new Product('F', 10, List.of(new Promotion(2, 20, new Product('F', 10))));
+        Product F = new Product('F', 10, List.of(new Promotion(3, 20, new Product('F', 10))));
 
         this.supermarket = new SupermarketBuilder()
                 .addProduct(A)
@@ -87,5 +87,6 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
