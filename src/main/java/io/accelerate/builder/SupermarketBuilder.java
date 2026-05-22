@@ -24,6 +24,7 @@ public class SupermarketBuilder {
     }
 
     public Supermarket build() {
-        return new Supermarket(this.products);
+        return new Supermarket(this.products, this.promotionGroups);
     }
 }
+
