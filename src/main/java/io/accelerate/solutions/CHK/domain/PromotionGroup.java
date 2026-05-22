@@ -12,4 +12,7 @@ public class PromotionGroup {
         this.productKeys = productKeys;
         this.requiredItems = requiredItems;
     }
+
+    public apply
 }
+

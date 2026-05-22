@@ -118,7 +118,9 @@ public class CheckoutSolution {
         }
 
         int basketPrice = 0;
-        for (PromotionGroup promotionGroup : this.supermarket.getPromotionGroups())
+        for (PromotionGroup promotionGroup : this.supermarket.getPromotionGroups()) {
+
+        }
 
         // Add to total amount the price of each product in basket and applying prices promotions
         for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
@@ -135,4 +137,5 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
