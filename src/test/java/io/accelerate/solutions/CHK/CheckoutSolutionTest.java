@@ -106,27 +106,22 @@ public class CheckoutSolutionTest {
     }
 
     @Test
-    @DisplayName("Should complete checkout when basket contains 3 units of product F,  1 free B")
-    public void shouldCompleteCheckoutWhenBasketContains2unitsOfProductAndGet1FreeB() {
-        assertThat(solution.checkout("EEB"), equalTo(80));
+    @DisplayName("Should complete checkout when basket contains 3 units of product F but 1 F is free")
+    public void shouldCompleteCheckoutWhenBasketContains3unitsOfProductAnd1OfThemIsFree() {
+        assertThat(solution.checkout("FFF"), equalTo(20));
     }
 
     @Test
-    @DisplayName("Should complete checkout when basket contains 4 units of product E, getting 2 free B")
-    public void shouldCompleteCheckoutWhenBasketContains4unitsOfProductAndGet2FreeB() {
-        assertThat(solution.checkout("EEEEBB"), equalTo(160));
+    @DisplayName("Should complete checkout when basket contains 6 units of product F but 2 F are free")
+    public void shouldCompleteCheckoutWhenBasketContains4unitsOfProductAnd2OfThemAreFree() {
+        assertThat(solution.checkout("FFFFFF"), equalTo(40));
     }
 
     @Test
-    @DisplayName("Should complete checkout when basket contains 4 units of product E, getting 2 free B, but order doesn't matter")
-    public void shouldCompleteCheckoutWhenBasketContains4unitsOfProductAndGet2FreeBButOrderDoesntMatter() {
-        assertThat(solution.checkout("BEBEEE"), equalTo(160));
-    }
-
-    @Test
-    @DisplayName("Should complete checkout when basket contains 2 units of product E, but client don't want a free B")
-    public void shouldCompleteCheckoutWhenBasketContains4unitsOfProductButClientDontWantAFreeB() {
-        assertThat(solution.checkout("EE"), equalTo(80));
+    @DisplayName("Should complete checkout when basket contains 2 units of product F, but client don't want an extra free F")
+    public void shouldCompleteCheckoutWhenBasketContains2unitsOfProductButClientDontWantAFreeF() {
+        assertThat(solution.checkout("FF"), equalTo(20));
     }
 }
+
 
