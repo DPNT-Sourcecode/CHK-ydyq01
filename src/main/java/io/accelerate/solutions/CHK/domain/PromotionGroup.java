@@ -13,9 +13,11 @@ public class PromotionGroup {
         this.requiredItems = requiredItems;
     }
 
-    public record apply(HashMap<Character, Integer> basket) {
-
+    public PromotionGroupApplyResult apply(HashMap<Character, Integer> basket) {
+        HashMap<Character, Integer> basket
+        return new PromotionGroupApplyResult(basket, 0);
     }
 }
+
 
 

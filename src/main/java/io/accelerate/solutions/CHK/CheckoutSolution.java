@@ -1,10 +1,7 @@
 package io.accelerate.solutions.CHK;
 
 import io.accelerate.builder.SupermarketBuilder;
-import io.accelerate.solutions.CHK.domain.Product;
-import io.accelerate.solutions.CHK.domain.Promotion;
-import io.accelerate.solutions.CHK.domain.PromotionGroup;
-import io.accelerate.solutions.CHK.domain.Supermarket;
+import io.accelerate.solutions.CHK.domain.*;
 
 import java.util.*;
 
@@ -119,7 +116,9 @@ public class CheckoutSolution {
 
         int basketPrice = 0;
         for (PromotionGroup promotionGroup : this.supermarket.getPromotionGroups()) {
-
+            PromotionGroupApplyResult result = promotionGroup.apply(basket);
+            basket = result.updatedBasket();
+            basketPrice += result.price();
         }
 
         // Add to total amount the price of each product in basket and applying prices promotions
@@ -137,5 +136,6 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
