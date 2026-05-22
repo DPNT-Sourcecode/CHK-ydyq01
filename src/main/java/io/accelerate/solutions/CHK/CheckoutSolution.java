@@ -40,7 +40,6 @@ public class CheckoutSolution {
         Product Y = new Product('Y', 10);
         Product Z = new Product('Z', 50);
 
-
         PromotionGroup promotionGroup = new PromotionGroup(new HashSet<>(Set.of('S','T','X','Y','Z')), 3);
 
         this.supermarket = new SupermarketBuilder()
@@ -70,6 +69,7 @@ public class CheckoutSolution {
                 .addProduct(X)
                 .addProduct(Y)
                 .addProduct(Z)
+                .addPromotionGroup(promotionGroup)
                 .build();
     }
 
@@ -117,8 +117,10 @@ public class CheckoutSolution {
             }
         }
 
-        // Get basket price by adding prices of each product in basket and applying prices promotions
         int basketPrice = 0;
+        for (PromotionGroup promotionGroup : this.supermarket.getPromotionGroups())
+
+        // Add to total amount the price of each product in basket and applying prices promotions
         for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
             char sku = productCount.getKey();
             int count = productCount.getValue();
@@ -133,3 +135,4 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
