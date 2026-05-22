@@ -109,6 +109,8 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("EE"), equalTo(80));
     }
 
+    // Round 3
+
     @Test
     @DisplayName("Should complete checkout when basket contains 3 units of product F but 1 F is free")
     public void shouldCompleteCheckoutWhenBasketContains3unitsOfProductAnd1OfThemIsFree() {
@@ -127,6 +129,3 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("FF"), equalTo(20));
     }
 }
-
-
-
