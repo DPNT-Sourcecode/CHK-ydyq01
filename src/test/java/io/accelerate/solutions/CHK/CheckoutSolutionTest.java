@@ -138,9 +138,12 @@ public class CheckoutSolutionTest {
     @DisplayName("Should complete checkout when basket contains multiple products and promotions")
     public void shouldCompleteCheckoutWhenBasketContainsMultipleProductsAndPromotions() {
         // Basket: 3Ks / 2Vs / 8Ss / 2Y / 4Us / 3N (no extra M in basket)
-        // Prices: 190 /  90 / 240 / 135 + 20 / 120 = 820 (Total)
-        assertThat(solution.checkout("KKVVKSSSSYSSSSUUUUYNNN"), equalTo(820));
+        // Prices: 190 /  90 / 135 + 20 / 120 / 120 = 820 (Total)
+        assertThat(solution.checkout("KKVVKSSSSYSSSSUUUUYNNN"), equalTo(675));
     }
 
+    // Round 5 just updated test above
+
 }
+
 
