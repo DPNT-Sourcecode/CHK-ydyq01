@@ -15,6 +15,8 @@ public class CheckoutSolutionTest {
         solution = new CheckoutSolution();
     }
 
+    // Round 1
+
     @Test
     @DisplayName("Should return 0 when basket is empty")
     public void shouldInvalidateCheckoutWhenBasketIsEmpty() {
@@ -70,7 +72,7 @@ public class CheckoutSolutionTest {
     }
 
     @Test
-    @DisplayName("Should complete checkout when basket contains 3 units of product B")
+    @DisplayName("Should complete checkout when basket contains 2 units of product B")
     public void shouldCompleteCheckoutWhenBasketContains3unitsOfProductB() {
         assertThat(solution.checkout("BB"), equalTo(45));
     }
@@ -80,6 +82,8 @@ public class CheckoutSolutionTest {
     public void shouldInvalidateCheckoutWhenBasketContainsAnInvalidSKU() {
         assertThat(solution.checkout("ABCa"), equalTo(-1));
     }
+
+    // Round 2
 
     @Test
     @DisplayName("Should complete checkout when basket contains 2 units of product E, getting 1 free B")
@@ -123,5 +127,6 @@ public class CheckoutSolutionTest {
         assertThat(solution.checkout("FF"), equalTo(20));
     }
 }
+
 
 
