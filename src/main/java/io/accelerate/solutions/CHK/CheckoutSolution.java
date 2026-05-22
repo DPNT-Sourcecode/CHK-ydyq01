@@ -1,6 +1,9 @@
 package io.accelerate.solutions.CHK;
 
-import io.accelerate.builders.SupermarketBuilder;
+import io.accelerate.builder.SupermarketBuilder;
+import io.accelerate.solutions.CHK.domain.Product;
+import io.accelerate.solutions.CHK.domain.Promotion;
+import io.accelerate.solutions.CHK.domain.Supermarket;
 
 import java.util.*;
 
@@ -126,4 +129,5 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 

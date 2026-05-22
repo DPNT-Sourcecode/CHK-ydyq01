@@ -1,7 +1,7 @@
-package io.accelerate.builders;
+package io.accelerate.builder;
 
-import io.accelerate.solutions.CHK.Product;
-import io.accelerate.solutions.CHK.Supermarket;
+import io.accelerate.solutions.CHK.domain.Product;
+import io.accelerate.solutions.CHK.domain.Supermarket;
 
 import java.util.HashMap;
 
@@ -17,3 +17,4 @@ public class SupermarketBuilder {
         return new Supermarket(this.products);
     }
 }
+

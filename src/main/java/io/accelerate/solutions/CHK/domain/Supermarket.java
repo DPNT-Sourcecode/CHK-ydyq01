@@ -1,4 +1,4 @@
-package io.accelerate.solutions.CHK;
+package io.accelerate.solutions.CHK.domain;
 
 import java.util.HashMap;
 
@@ -14,3 +14,4 @@ public class Supermarket {
         return this.products.get(SKU);
     }
 }
+

@@ -1,4 +1,4 @@
-package io.accelerate.solutions.CHK;
+package io.accelerate.solutions.CHK.domain;
 
 public class Promotion {
 
@@ -31,3 +31,4 @@ public class Promotion {
         return freeProduct;
     }
 }
+
