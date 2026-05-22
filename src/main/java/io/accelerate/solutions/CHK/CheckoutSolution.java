@@ -96,6 +96,7 @@ public class CheckoutSolution {
             actualFreeProducts.forEach((actualSku, actualCount) -> freeProducts.merge(actualSku, actualCount, Integer::sum));
         }
 
+        // Keep only billable products in basket marking a merge between basket and free products mapping
         for (Map.Entry<Character, Integer> productCount : freeProducts.entrySet()) {
             char sku = productCount.getKey();
             int freeProductCount = productCount.getValue();
@@ -109,7 +110,7 @@ public class CheckoutSolution {
             }
         }
 
-        // Get basket price by adding prices of each product in basket
+        // Get basket price by adding prices of each product in basket and applying prices promotions
         int basketPrice = 0;
         for (Map.Entry<Character, Integer> productCount : basket.entrySet()) {
             char sku = productCount.getKey();
@@ -125,3 +126,4 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
