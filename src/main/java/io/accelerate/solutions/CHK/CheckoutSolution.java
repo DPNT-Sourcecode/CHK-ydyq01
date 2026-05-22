@@ -19,7 +19,7 @@ public class CheckoutSolution {
         Product H = new Product('H', 10, List.of(new Promotion(5, 45), new Promotion(10, 80)));
         Product I = new Product('I', 35);
         Product J = new Product('J', 60);
-        Product K = new Product('K', 80, List.of(new Promotion(2, 50)));
+        Product K = new Product('K', 80, List.of(new Promotion(2, 150)));
         Product L = new Product('L', 90);
         Product M = new Product('M', 15);
         Product N = new Product('N', 40, List.of(new Promotion(3, 120, M)));
@@ -125,4 +125,5 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
