@@ -14,10 +14,15 @@ public class PromotionGroup {
     }
 
     public PromotionGroupApplyResult apply(HashMap<Character, Integer> basket) {
-        HashMap<Character, Integer> basket
+        HashMap<Character, Integer> updatedBasket = new HashMap<>(basket);
+
+        int productsFromGroupInBasket = 0;
+        for (char sku : basket.)
+
         return new PromotionGroupApplyResult(basket, 0);
     }
 }
+
 
 
 
