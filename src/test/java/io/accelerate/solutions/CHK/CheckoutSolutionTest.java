@@ -130,6 +130,18 @@ public class CheckoutSolutionTest {
     }
 
     // Round 4
-    
+    // Looks like on round 4, we only added more products, no new rules.
+    // Because of that, I'll add only one extra test to verify a checkout containing
+    // some of the new products in the basket.
+
+    @Test
+    @DisplayName("Should complete checkout when basket contains multiple products and promotions")
+    public void shouldCompleteCheckoutWhenBasketContainsMultipleProductsAndPromotions() {
+        // Basket: 3Ks / 2Vs / 8Ss / 2Y / 4Us / 3N (no extra M in basket)
+        // Prices: 230 /  90 / 240 / 20 / 120 / 120 =
+        assertThat(solution.checkout("KKVVKSSSSYSSSSUUUUYNNN"), equalTo(820));
+    }
+
 }
+
 
