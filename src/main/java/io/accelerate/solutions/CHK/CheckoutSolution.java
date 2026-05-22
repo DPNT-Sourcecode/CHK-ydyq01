@@ -40,7 +40,8 @@ public class CheckoutSolution {
         Product Y = new Product('Y', 10);
         Product Z = new Product('Z', 50);
 
-        PromotionGroup promotionGroup = new PromotionGroup(HashSet<>)
+
+        PromotionGroup promotionGroup = new PromotionGroup(new HashSet<>(Set.of('S','T','X','Y','Z')), 3);
 
         this.supermarket = new SupermarketBuilder()
                 .addProduct(A)
@@ -132,6 +133,7 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
 
 
