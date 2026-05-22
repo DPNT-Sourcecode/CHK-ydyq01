@@ -31,4 +31,3 @@ public class Promotion {
         return freeProduct;
     }
 }
-

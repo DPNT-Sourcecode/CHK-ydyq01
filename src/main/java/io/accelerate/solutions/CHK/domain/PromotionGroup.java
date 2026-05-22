@@ -13,5 +13,3 @@ public class PromotionGroup {
         this.requiredItems = requiredItems;
     }
 }
-
-
