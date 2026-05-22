@@ -14,14 +14,20 @@ public class PromotionGroup {
     }
 
     public PromotionGroupApplyResult apply(HashMap<Character, Integer> basket) {
-        HashMap<Character, Integer> updatedBasket = new HashMap<>(basket);
-
         int productsFromGroupInBasket = 0;
-        for (char sku : basket.)
+        for (char sku : productKeys) {
+            productsFromGroupInBasket += basket.getOrDefault(sku, 0);
+        }
 
-        return new PromotionGroupApplyResult(basket, 0);
+        int timesPromoWasApplied = productsFromGroupInBasket / this.requiredItems;
+        if (timesPromoWasApplied == 0) {
+            return new PromotionGroupApplyResult(basket, 0);
+        }
+
+        
     }
 }
+
 
 
 
