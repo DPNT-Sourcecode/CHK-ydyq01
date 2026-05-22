@@ -24,6 +24,7 @@ public class CheckoutSolution {
                 .addProduct(C)
                 .addProduct(D)
                 .addProduct(E)
+                .addProduct(F)
                 .build();
     }
 
@@ -86,4 +87,5 @@ public class CheckoutSolution {
         return basketPrice;
     }
 }
+
 
