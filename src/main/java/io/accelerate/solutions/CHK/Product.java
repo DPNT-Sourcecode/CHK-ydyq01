@@ -48,7 +48,7 @@ public class Product {
 
         Optional<Promotion> optionalPromotion = promotions
                 .stream()
-                .filter(p -> count >= p.getRequiredItems())
+                .filter(p -> count >= p.getRequiredItems() && Objects.isNull(p.getFreeProduct()))
                 .max(Comparator.comparingInt(Promotion::getRequiredItems));
 
         // when this amount of products doesn't fit in any promotion, we just calculate the price without promotions
@@ -110,3 +110,4 @@ public class Product {
         return freeProducts;
     }
 }
+
