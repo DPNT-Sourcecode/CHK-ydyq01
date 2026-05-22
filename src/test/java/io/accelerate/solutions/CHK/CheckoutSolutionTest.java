@@ -128,4 +128,8 @@ public class CheckoutSolutionTest {
     public void shouldCompleteCheckoutWhenBasketContains2unitsOfProductButClientDontWantAFreeF() {
         assertThat(solution.checkout("FF"), equalTo(20));
     }
+
+    // Round 4
+    
 }
+
