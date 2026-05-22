@@ -1,7 +1,7 @@
 package io.accelerate.solutions.CHK.domain;
 
+import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Set;
 
 public class PromotionGroup {
     private HashSet<Character> productKeys;
@@ -13,6 +13,9 @@ public class PromotionGroup {
         this.requiredItems = requiredItems;
     }
 
-    public apply
+    public record apply(HashMap<Character, Integer> basket) {
+
+    }
 }
+
 
